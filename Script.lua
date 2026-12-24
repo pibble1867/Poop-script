@@ -8,22 +8,20 @@ local playerGui = player:WaitForChild("PlayerGui")
 local oldGui = playerGui:FindFirstChild("PibblePopoGUI")
 if oldGui then oldGui:Destroy() end
 
--- Paquetes
-local POPO_ARGS  = { buffer.fromstring("\000\000\000\000") }
-local DONUT_ARGS = { buffer.fromstring("\f\v\fGlazed Donut\000") }
+local POPO_ARGS   = { buffer.fromstring("\000\000\000\000") }
+local DONUT_ARGS  = { buffer.fromstring("\f\v\fGlazed Donut\000") }
+local BANANA_ARGS = { buffer.fromstring("\f\v\006Banana\000") }
 
--- 1) ScreenGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "PibblePopoGUI"
 screenGui.ResetOnSpawn = false
 screenGui.DisplayOrder = 999
 screenGui.Parent = playerGui
 
--- 2) Marco principal
 local mainFrame = Instance.new("Frame")
 mainFrame.Name = "MainFrame"
-mainFrame.Size = UDim2.new(0, 320, 0, 395)
-mainFrame.Position = UDim2.new(0.5, -160, 0.5, -197)
+mainFrame.Size = UDim2.new(0, 320, 0, 510)
+mainFrame.Position = UDim2.new(0.5, -160, 0.5, -255)
 mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
 mainFrame.BorderSizePixel = 0
 mainFrame.Parent = screenGui
@@ -34,7 +32,6 @@ stroke.Color = Color3.fromRGB(80, 80, 90)
 stroke.Thickness = 1.5
 stroke.Parent = mainFrame
 
--- 3) Barra superior
 local titleBar = Instance.new("Frame")
 titleBar.Size = UDim2.new(1, 0, 0, 35)
 titleBar.BackgroundColor3 = Color3.fromRGB(40, 40, 48)
@@ -60,7 +57,6 @@ titleLabel.Font = Enum.Font.GothamBold
 titleLabel.TextSize = 14
 titleLabel.Parent = titleBar
 
--- Botón minimizar
 local minBtn = Instance.new("TextButton")
 minBtn.Size = UDim2.new(0, 28, 0, 28)
 minBtn.Position = UDim2.new(1, -64, 0, 3)
@@ -73,7 +69,6 @@ minBtn.TextSize = 16
 minBtn.Parent = titleBar
 Instance.new("UICorner", minBtn).CornerRadius = UDim.new(0, 6)
 
--- Botón cerrar
 local closeBtn = Instance.new("TextButton")
 closeBtn.Size = UDim2.new(0, 28, 0, 28)
 closeBtn.Position = UDim2.new(1, -32, 0, 3)
@@ -90,7 +85,6 @@ closeBtn.MouseButton1Click:Connect(function()
     screenGui:Destroy()
 end)
 
--- 4) Sección POPO
 local popoLabel = Instance.new("TextLabel")
 popoLabel.Size = UDim2.new(1, -30, 0, 20)
 popoLabel.Position = UDim2.new(0, 15, 0, 48)
@@ -108,7 +102,6 @@ popoBox.Position = UDim2.new(0, 15, 0, 72)
 popoBox.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
 popoBox.BorderSizePixel = 0
 popoBox.Text = "5"
-popoBox.PlaceholderText = "Ej: 5"
 popoBox.TextColor3 = Color3.new(1, 1, 1)
 popoBox.Font = Enum.Font.Gotham
 popoBox.TextSize = 14
@@ -128,7 +121,6 @@ popoBtn.TextSize = 15
 popoBtn.Parent = mainFrame
 Instance.new("UICorner", popoBtn).CornerRadius = UDim.new(0, 8)
 
--- 5) Sección DONUT
 local donutLabel = Instance.new("TextLabel")
 donutLabel.Size = UDim2.new(1, -30, 0, 20)
 donutLabel.Position = UDim2.new(0, 15, 0, 165)
@@ -146,7 +138,6 @@ donutBox.Position = UDim2.new(0, 15, 0, 189)
 donutBox.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
 donutBox.BorderSizePixel = 0
 donutBox.Text = "1"
-donutBox.PlaceholderText = "Ej: 1"
 donutBox.TextColor3 = Color3.new(1, 1, 1)
 donutBox.Font = Enum.Font.Gotham
 donutBox.TextSize = 14
@@ -166,10 +157,45 @@ donutBtn.TextSize = 15
 donutBtn.Parent = mainFrame
 Instance.new("UICorner", donutBtn).CornerRadius = UDim.new(0, 8)
 
--- 5.5) Sección INTERVALO
+local bananaLabel = Instance.new("TextLabel")
+bananaLabel.Size = UDim2.new(1, -30, 0, 20)
+bananaLabel.Position = UDim2.new(0, 15, 0, 282)
+bananaLabel.BackgroundTransparency = 1
+bananaLabel.Text = "🍌 Veces para Banana:"
+bananaLabel.TextColor3 = Color3.fromRGB(200, 200, 210)
+bananaLabel.TextXAlignment = Enum.TextXAlignment.Left
+bananaLabel.Font = Enum.Font.Gotham
+bananaLabel.TextSize = 13
+bananaLabel.Parent = mainFrame
+
+local bananaBox = Instance.new("TextBox")
+bananaBox.Size = UDim2.new(1, -30, 0, 35)
+bananaBox.Position = UDim2.new(0, 15, 0, 306)
+bananaBox.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+bananaBox.BorderSizePixel = 0
+bananaBox.Text = "1"
+bananaBox.TextColor3 = Color3.new(1, 1, 1)
+bananaBox.Font = Enum.Font.Gotham
+bananaBox.TextSize = 14
+bananaBox.ClearTextOnFocus = false
+bananaBox.Parent = mainFrame
+Instance.new("UICorner", bananaBox).CornerRadius = UDim.new(0, 6)
+
+local bananaBtn = Instance.new("TextButton")
+bananaBtn.Size = UDim2.new(1, -30, 0, 40)
+bananaBtn.Position = UDim2.new(0, 15, 0, 346)
+bananaBtn.BackgroundColor3 = Color3.fromRGB(200, 180, 40)
+bananaBtn.BorderSizePixel = 0
+bananaBtn.Text = "🍌 ¡Recibir Banana!"
+bananaBtn.TextColor3 = Color3.new(1, 1, 1)
+bananaBtn.Font = Enum.Font.GothamBold
+bananaBtn.TextSize = 15
+bananaBtn.Parent = mainFrame
+Instance.new("UICorner", bananaBtn).CornerRadius = UDim.new(0, 8)
+
 local intervaloLabel = Instance.new("TextLabel")
 intervaloLabel.Size = UDim2.new(1, -30, 0, 20)
-intervaloLabel.Position = UDim2.new(0, 15, 0, 277)
+intervaloLabel.Position = UDim2.new(0, 15, 0, 395)
 intervaloLabel.BackgroundTransparency = 1
 intervaloLabel.Text = "⏱️ Segundos entre cada envío:"
 intervaloLabel.TextColor3 = Color3.fromRGB(200, 200, 210)
@@ -180,11 +206,10 @@ intervaloLabel.Parent = mainFrame
 
 local intervaloBox = Instance.new("TextBox")
 intervaloBox.Size = UDim2.new(0.45, 0, 0, 30)
-intervaloBox.Position = UDim2.new(0, 15, 0, 300)
+intervaloBox.Position = UDim2.new(0, 15, 0, 418)
 intervaloBox.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
 intervaloBox.BorderSizePixel = 0
 intervaloBox.Text = "1.5"
-intervaloBox.PlaceholderText = "Ej: 1.5"
 intervaloBox.TextColor3 = Color3.new(1, 1, 1)
 intervaloBox.Font = Enum.Font.Gotham
 intervaloBox.TextSize = 14
@@ -194,7 +219,7 @@ Instance.new("UICorner", intervaloBox).CornerRadius = UDim.new(0, 6)
 
 local intervaloHint = Instance.new("TextLabel")
 intervaloHint.Size = UDim2.new(0.5, -60, 0, 30)
-intervaloHint.Position = UDim2.new(0.45, 30, 0, 300)
+intervaloHint.Position = UDim2.new(0.45, 30, 0, 418)
 intervaloHint.BackgroundTransparency = 1
 intervaloHint.Text = "(mín. 0.1s)"
 intervaloHint.TextColor3 = Color3.fromRGB(140, 140, 150)
@@ -203,10 +228,9 @@ intervaloHint.Font = Enum.Font.Gotham
 intervaloHint.TextSize = 11
 intervaloHint.Parent = mainFrame
 
--- 6) Estado
 local statusLabel = Instance.new("TextLabel")
 statusLabel.Size = UDim2.new(1, -30, 0, 40)
-statusLabel.Position = UDim2.new(0, 15, 0, 335)
+statusLabel.Position = UDim2.new(0, 15, 0, 455)
 statusLabel.BackgroundTransparency = 1
 statusLabel.Text = "Listo."
 statusLabel.TextColor3 = Color3.fromRGB(150, 220, 150)
@@ -215,17 +239,16 @@ statusLabel.TextSize = 12
 statusLabel.TextWrapped = true
 statusLabel.Parent = mainFrame
 
--- 7) Botón minimizado flotante 💩🍩
 local miniBtn = Instance.new("TextButton")
 miniBtn.Name = "MiniBtn"
-miniBtn.Size = UDim2.new(0, 64, 0, 64)
+miniBtn.Size = UDim2.new(0, 74, 0, 64)
 miniBtn.Position = UDim2.new(0, 40, 0, 100)
 miniBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 48)
 miniBtn.BorderSizePixel = 0
-miniBtn.Text = "💩🍩"
+miniBtn.Text = "💩🍩🍌"
 miniBtn.TextColor3 = Color3.new(1, 1, 1)
 miniBtn.Font = Enum.Font.GothamBold
-miniBtn.TextSize = 26
+miniBtn.TextSize = 22
 miniBtn.Visible = false
 miniBtn.Parent = screenGui
 Instance.new("UICorner", miniBtn).CornerRadius = UDim.new(0, 16)
@@ -235,7 +258,6 @@ miniStroke.Color = Color3.fromRGB(120, 70, 40)
 miniStroke.Thickness = 2
 miniStroke.Parent = miniBtn
 
--- 8) Arrastrar
 local function hacerArrastrable(handle, target)
     local dragging, dragStart, startPos = false, nil, nil
 
@@ -264,7 +286,6 @@ end
 hacerArrastrable(titleBar, mainFrame)
 hacerArrastrable(miniBtn, miniBtn)
 
--- 9) Minimizar / restaurar
 local minimizado = false
 
 local function setMinimizado(estado)
@@ -273,23 +294,15 @@ local function setMinimizado(estado)
     miniBtn.Visible = estado
 end
 
-minBtn.MouseButton1Click:Connect(function()
-    setMinimizado(true)
-end)
+minBtn.MouseButton1Click:Connect(function() setMinimizado(true) end)
+miniBtn.MouseButton1Click:Connect(function() setMinimizado(false) end)
 
-miniBtn.MouseButton1Click:Connect(function()
-    setMinimizado(false)
-end)
-
--- 10) Disparo de paquetes
 local remote = ReplicatedStorage:WaitForChild("Packets"):WaitForChild("Packet"):WaitForChild("RemoteEvent")
 local ejecutando = false
 
 local function validarIntervalo()
     local num = tonumber(intervaloBox.Text)
-    if not num or num < 0.1 then
-        return 1.5
-    end
+    if not num or num < 0.1 then return 1.5 end
     return num
 end
 
@@ -298,6 +311,7 @@ local function disparar(args, cantidad, nombre, btn, colorOriginal)
     ejecutando = true
     popoBtn.AutoButtonColor = false
     donutBtn.AutoButtonColor = false
+    bananaBtn.AutoButtonColor = false
     btn.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
 
     local intervalo = validarIntervalo()
@@ -306,9 +320,8 @@ local function disparar(args, cantidad, nombre, btn, colorOriginal)
         statusLabel.Text = nombre .. " Ronda " .. i .. " / " .. cantidad
         statusLabel.TextColor3 = Color3.fromRGB(255, 200, 100)
 
-        -- Si está minimizado, mostramos el progreso en el botón flotante
         if minimizado then
-            miniBtn.Text = "💩🍩\n" .. i .. "/" .. cantidad
+            miniBtn.Text = nombre .. "\n" .. i .. "/" .. cantidad
         end
 
         local exito, err = pcall(function()
@@ -329,10 +342,11 @@ local function disparar(args, cantidad, nombre, btn, colorOriginal)
     btn.BackgroundColor3 = colorOriginal
     popoBtn.AutoButtonColor = true
     donutBtn.AutoButtonColor = true
+    bananaBtn.AutoButtonColor = true
     ejecutando = false
 
     if minimizado then
-        miniBtn.Text = "💩🍩"
+        miniBtn.Text = "💩🍩🍌"
     end
 end
 
@@ -369,4 +383,13 @@ donutBtn.MouseButton1Click:Connect(function()
     end
 end)
 
-print("GUI Popo + Donut (intervalo configurable) de pibble1867 cargada.")
+bananaBtn.MouseButton1Click:Connect(function()
+    local num = validarCantidad(bananaBox)
+    if num then
+        task.spawn(function()
+            disparar(BANANA_ARGS, num, "🍌", bananaBtn, Color3.fromRGB(200, 180, 40))
+        end)
+    end
+end)
+
+print("GUI Popo + Donut + Banana de pibble1867 cargada.")
